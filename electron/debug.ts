@@ -77,7 +77,7 @@ export const initDebug = (
   opts: {
     enabled?: boolean | null;
     showDevTools?: boolean;
-    devToolsMode?: string;
+    devToolsMode?: 'bottom' | 'left' | 'right' | 'undocked' | 'detach' | 'previous';
     mode?: string;
   },
   isAddReload: boolean,
@@ -96,7 +96,7 @@ export const initDebug = (
     return;
   }
 
-  if (opts.devToolsMode !== 'previous') {
+  if (opts.devToolsMode !== 'previous' && opts.devToolsMode) {
     devToolsOptions.mode = opts.devToolsMode;
   }
 
